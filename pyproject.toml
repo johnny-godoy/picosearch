@@ -1,0 +1,186 @@
+[project]
+name = "picosearch"
+version = "0.1.0"
+description = "A tiny semantic search engine using keyword extraction and BM25 retrieval."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "attrs>=25.3.0",
+    "bm25s>=0.2.14",
+    "jax[cpu]>=0.7.2",
+    "keybert>=0.9.0",
+    "loguru>=0.7.3",
+    "numba>=0.62.0",
+    "semchunk>=3.2.3",
+]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.31.4",
+    "pytest>=8.4.1",
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.0.0",
+    "mkdocs-mermaid2-plugin>=1.1.1",
+    "mkdocstrings[python]>=0.24.0",
+    "marimo>=0.21.1",
+    "ipython>=9.14.1",
+]
+
+[tool.uv]
+package = true
+
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "docs",
+    "node_modules",
+    "site",
+    "site-packages",
+    "venv",
+]
+fix = true
+preview = true
+line-length = 120
+src = ["src"]
+target-version = "py313"
+unsafe-fixes = true
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+preview = true
+
+[tool.ruff.lint]
+ignore = [
+    "C901",
+    "CPY001",
+    "FIX002",
+    "PLR0914",
+    "PLR0915",
+    "PLR2004",
+    "TD003",
+]
+preview = true
+select = ["ALL"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "PLR6301",
+    "S101",
+]
+"notebooks/*.py" = [
+    "ANN001",
+    "ANN202",
+    "B018",
+    "D100",
+    "INP001",
+    "N803",
+    "PLR0913",
+    "PLR0917",
+    "PLC0415",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.basedpyright]
+include = ["src", "tests"]
+exclude = ["build", "dist", "docs", "site"]
+stubPath = "./typings"
+typeCheckingMode = "all"
+failOnWarnings = true
+strictListInference = true
+strictDictionaryInference = true
+strictSetInference = true
+strictParameterNoneValue = true
+strictGenericNarrowing = true
+analyzeUnannotatedFunctions = true
+deprecateTypingAliases = true
+disableBytesTypePromotions = true
+useLibraryCodeForTypes = true
+enableTypeIgnoreComments = false
+reportMissingTypeStubs = "error"
+reportImportCycles = "error"
+reportPrivateImportUsage = "error"
+reportUnknownParameterType = "error"
+reportUnknownArgumentType = "error"
+reportUnknownLambdaType = "error"
+reportUnknownVariableType = "error"
+reportUnknownMemberType = "error"
+reportMissingParameterType = "error"
+reportMissingTypeArgument = "error"
+reportInvalidTypeVarUse = "error"
+reportUntypedFunctionDecorator = "error"
+reportUntypedClassDecorator = "error"
+reportUntypedBaseClass = "error"
+reportUntypedNamedTuple = "error"
+reportPrivateUsage = "error"
+reportConstantRedefinition = "error"
+reportIncompatibleMethodOverride = "error"
+reportIncompatibleVariableOverride = "error"
+reportInconsistentConstructor = "error"
+reportOverlappingOverload = "error"
+reportMissingSuperCall = "error"
+reportUninitializedInstanceVariable = "error"
+reportCallInDefaultInitializer = "error"
+reportUnnecessaryIsInstance = "error"
+reportUnnecessaryCast = "error"
+reportUnnecessaryComparison = "error"
+reportUnnecessaryContains = "error"
+reportAssertAlwaysTrue = "error"
+reportSelfClsParameterName = "error"
+reportImplicitStringConcatenation = "error"
+reportInvalidStubStatement = "error"
+reportIncompleteStub = "error"
+reportUnsupportedDunderAll = "error"
+reportUnusedCallResult = "none"
+reportUnusedCoroutine = "error"
+reportUnusedExpression = "error"
+reportUnnecessaryTypeIgnoreComment = "error"
+reportMatchNotExhaustive = "error"
+reportShadowedImports = "error"
+reportAny = "error"
+reportExplicitAny = "error"
+reportIgnoreCommentWithoutRule = "error"
+reportInvalidCast = "error"
+reportImplicitRelativeImport = "error"
+reportPrivateLocalImportUsage = "error"
+reportUnsafeMultipleInheritance = "error"
+reportImplicitAbstractClass = "error"
+reportUnannotatedClassAttribute = "error"
+reportIncompatibleUnannotatedOverride = "error"
+reportInvalidAbstractMethod = "error"
